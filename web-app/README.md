@@ -1,165 +1,164 @@
-# MERN Stack E-commerce Boilerplate (Educational Demo)
+# web-app — MERN E-Commerce (Express + EJS + React admin)
 
-This is a comprehensive, production-ready Express.js e-commerce application designed as a demonstration project for students learning the MERN stack. It covers architecture, authentication patterns, administrative controls, and RESTful API design.
+The application itself: an Express server that renders a storefront with EJS, exposes a JWT-protected REST API and
+serves a React admin app. Written to be read by students, so the code is deliberately simple and heavily
+organised by folder.
 
-## 🚀 Key Features
+![Storefront home page](../docs/screenshots/01-home.png)
 
-### 1. Modular MVC Architecture
-The project follows a strict Model-View-Controller pattern with segregated folders:
-- **Models**: Mongoose schemas for Users, Products, Categories, and Orders.
-- **Views**: EJS templates with a common layout and a specialized admin layout.
-- **Routes**: Modular route handlers for Auth, Shop, Checkout, and Admin Panel.
-- **Middlewares**: Custom logic for authentication, global state management, and file uploads.
+## Features
 
-### 2. Dual Authentication Patterns
-- **Session-Based (EJS)**: Standard cookie-sessions for the web interface.
-- **JWT-Based (API)**: Secure JSON Web Tokens for the REST API endpoints, demonstrating modern API security.
+### Storefront (EJS, session login)
+- **Home page** — hero, category tiles (built from the database, same list as the menu) and **featured products**
+- **Shop** with pagination, **category pages**, product pages
+- **Cookie-based cart** and **checkout** that creates an order
+- Custom **flash messages** (no extra library)
+- Register / login / logout with sessions
 
-### 3. Comprehensive Admin Panel
-- **Professional Dashboard**: Summary stats for products, orders, and users.
-- **Product Management**: Full CRUD with **Multer file uploads** for product images.
-- **Category Management**: Slug-based filtering and CRUD.
-- **Order Tracking**: Manage customer orders and update shipping statuses.
+### Admin, two ways (both use the same MongoDB data)
+| | Server-rendered admin | React admin |
+|---|---|---|
+| URL | `/admin` | `/react-admin` |
+| Built with | EJS views + form posts | React, Vite, Material UI |
+| Auth | Session cookie | JWT in `localStorage` |
+| Data access | Mongoose inside the routes | REST calls to `/api/*` |
 
-### 4. React-Based Headless Admin Panel
-A modern, Single Page Application (SPA) built to demonstrate headless architecture:
-- **Material UI (MUI)**: Premium UI components and responsive layout.
-- **Vite**: High-performance frontend build tool.
-- **JWT Auth**: Full integration with the JWT-protected API layer.
-- **Client-Side Routing**: Using React Router for seamless navigation.
-- **Live Inventory Management**: Real-time product, category, and order tracking.
+Both let an admin manage **products** (image upload, **Featured** flag), **categories**, **orders** and **change their
+password**. Admins see links to both panels on the home page after logging in.
 
-### 5. Advanced Shop Features
-- **Pagination**: Server-side pagination for products and categories.
-- **Custom Flash Messaging**: A built-in messaging system without external dependencies.
-- **Cookie-Based Cart**: Persistent shopping cart stored in browser cookies.
-- **Secure Checkout**: Integration for placing orders with shipping details.
+| EJS admin | React admin |
+|---|---|
+| ![EJS admin products](../docs/screenshots/05-ejs-admin-products.png) | ![React admin products](../docs/screenshots/08-react-products.png) |
 
----
+### REST API
+JWT authentication, product / category / order endpoints, change-password — see [REST API](#rest-api) below.
 
-## 🛠️ Setup & Installation
+## Setup
 
-1. **Clone the repository**:
-   ```bash
-   git clone <repository-url>
-   cd web-app
-   ```
+**Requirements:** Node.js 20.19+ (22 LTS recommended) and MongoDB.
 
-2. **Install Dependencies**:
-   ```bash
-   npm install
-   ```
+```bash
+npm install                  # backend dependencies
+node seed.js                 # sample data (see warning)
+npm run dev                  # http://localhost:5000  (nodemon)  — or: npm start
+```
 
-3. **Configure Database**:
-   Update `config/default.json` with your MongoDB URI.
+> ⚠️ `seed.js` **deletes all orders, users, categories and products** first. It only runs against a local database
+> (`localhost` / `127.0.0.1`) unless you set `SEED_FORCE=yes`.
 
-4. **Seed Initial Data**:
-   This will create an admin user and some test products.
-   ```bash
-   node seed.js
-   ```
-   - **Admin Login**: `admin@example.com` / `password123`
-   - **User Login**: `user@example.com` / `password123`
+The seeder creates **4 categories** (soft toys, building & learning toys, girls dresses, boys outfits) and
+**28 products**, 8 of them marked as featured, with sample images from `public/images/seed/`
+(see [`CREDITS.md`](public/images/seed/CREDITS.md)). Accounts:
 
-5. **Start the Express Server**:
-   ```bash
-   npm run dev
-   ```
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@example.com` | `password123` |
+| Customer | `user@example.com` | `password123` |
 
-6. **Start the React Admin Panel** (Optional):
-   In a new terminal:
-   ```bash
-   cd react-app
-   npm install
-   npm run dev
-   ```
-   - **React URL**: `http://localhost:5173/login`
-   - **Credentials**: Use the admin account seeded in Step 4.
+### React admin
 
----
+```bash
+cd react-app
+npm install
+npm run build        # builds to react-app/dist, served by Express at /react-admin
+```
 
-## 📂 Project Structure
+Open <http://localhost:5000/react-admin> and sign in with the admin account. Details in
+[react-app/README.md](react-app/README.md).
+
+## Configuration
+
+Settings live in `config/default.json` and are read with the [`config`](https://www.npmjs.com/package/config) package.
+Environment variables **override** the file (mapping in `config/custom-environment-variables.json`):
+
+| Environment variable | Config key | Default | Purpose |
+|---|---|---|---|
+| `NODE_SHOP_PORT` | `port` | `5000` | HTTP port |
+| `NODE_SHOP_MONGO_URI` | `mongoURI` | `mongodb://127.0.0.1:27017/mern-fullstack-ecommerce` | Database connection |
+| `NODE_SHOP_JWT_SECRET` | `jwtSecret` | example value | Signs API tokens — **set your own in production** |
+| `NODE_SHOP_SESSION_SECRET` | `sessionSecret` | `secret` | Signs session cookies — **set your own in production** |
+
+The `NODE_SHOP_` prefix keeps these names from clashing with other apps on the same machine. Never commit real
+secrets: put them in environment variables (or a git-ignored `config/local.json`).
+
+## Project structure
 
 ```text
 web-app/
-├── config/             # Configuration files (MongoDB, JWT Secret)
-├── middlewares/        # Custom Auth & Global state middlewares
-├── models/             # Mongoose Models
-├── public/             # Static files (CSS, Uploads, JS)
-├── routes/             # Route modules (Web & API)
-│   ├── admin/          # Admin CRUD routes
-│   ├── api/            # JWT-protected REST APIs
-│   ├── auth/           # Login/Register routes
-│   └── shop/           # Shop & Cart logic
-├── views/              # EJS Templates
-│   ├── admin/          # Admin-specific views
-│   ├── shop/           # Shop/Cart/Checkout views
-│   └── layout.ejs      # Main application layout
-├── seed.js             # Database seeding script
-└── server.js           # Application entry point
+├── config/
+│   ├── default.json                      # defaults (safe to commit)
+│   └── custom-environment-variables.json # which env vars override which keys
+├── middlewares/        # auth (session + JWT), global locals (flash, user, categories, cart)
+├── models/             # Mongoose models: User, Category, Product (featured flag), Order
+├── public/             # static files: css, images/seed, uploads
+├── react-app/          # React admin source; build output goes to react-app/dist
+├── routes/
+│   ├── index.js        # home page (loads featured products)
+│   ├── auth/           # login / register
+│   ├── shop/           # shop, cart, checkout
+│   ├── admin/          # EJS admin: dashboard, products, categories, orders, change password
+│   └── api/            # JWT REST API
+├── views/
+│   ├── layout.ejs      # storefront layout (navbar with dynamic category menu)
+│   ├── admin-layout.ejs
+│   ├── partials/product-card.ejs   # reusable product card
+│   └── index.ejs       # home page
+├── seed.js             # sample data
+└── server.js           # entry point: middleware order, route mounting, /react-admin
 ```
 
----
+## How a request flows (server.js)
 
-## 📡 REST API Documentation
+1. Body parsers and **static files** (`public/`, and the built React app under `/react-admin`)
+2. Cookies and **session**, then the **global middleware** (flash messages, current user, categories, cart count)
+3. Storefront routes (`/`, `/shop`, `/cart`, …), **admin routes** (`/admin`, guarded by `ensureAdmin`) and **API routes** (`/api`)
+4. A 404 page for everything else
 
-The API is protected with **JWT Admin Authentication**. You must first login via the API to get a token.
+## REST API
 
-### 1. Authentication
-**POST** `/api/auth`
-- **Request Body**:
-  ```json
-  { "email": "admin@example.com", "password": "password123" }
-  ```
-- **Response**: `{ "token": "JWT_TOKEN_STRING" }`
+Base URL `/api`. Admin endpoints need the header `x-auth-token: <TOKEN>` (admins only).
 
-### 2. Products
-**GET** `/api/products`
-- **Response**: Array of product objects with populated category details.
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| POST | `/api/auth` | – | Log in, returns `{ "token": "…" }` |
+| POST | `/api/auth/change-password` | admin | Body: `currentPassword`, `newPassword` (min 8 chars) |
+| GET | `/api/products` | – | All products; add `?featured=true` for featured only |
+| POST | `/api/products` | admin | Multipart form: `name`, `description`, `price`, `category`, `featured`, `image` |
+| PUT | `/api/products/:id` | admin | Update any of those fields |
+| DELETE | `/api/products/:id` | admin | Delete a product |
+| GET | `/api/categories` | – | All categories |
+| POST | `/api/categories` | admin | Body: `name`, `description` |
+| DELETE | `/api/categories/:id` | admin | Delete a category |
+| GET | `/api/orders` | admin | All orders |
+| GET | `/api/orders/:id` | admin | One order |
+| PUT | `/api/orders/:id/status` | admin | Update order status |
 
-**POST** `/api/products` (Admin Only)
-- **Header**: `x-auth-token: <TOKEN>`
-- **Request Body**:
-  ```json
-  {
-    "name": "Smartphone",
-    "description": "Latest model",
-    "price": 699,
-    "category": "CATEGORY_ID",
-    "image": "url_to_image"
-  }
-  ```
-- **Response**: The created product object.
+Try it quickly:
 
-**DELETE** `/api/products/:id` (Admin Only)
-- **Header**: `x-auth-token: <TOKEN>`
-- **Response**: `{ "msg": "Product removed" }`
+```bash
+TOKEN=$(curl -s -X POST localhost:5000/api/auth -H "Content-Type: application/json" \
+  -d '{"email":"admin@example.com","password":"password123"}' | node -pe 'JSON.parse(require("fs").readFileSync(0)).token')
 
-### 3. Categories
-**GET** `/api/categories`
-- **Response**: Array of all category objects.
+curl "localhost:5000/api/products?featured=true"
+curl localhost:5000/api/orders -H "x-auth-token: $TOKEN"
+```
 
-**POST** `/api/categories` (Admin Only)
-- **Header**: `x-auth-token: <TOKEN>`
-- **Request Body**: `{ "name": "New Category", "description": "..." }`
-- **Response**: The created category object.
+A [`postman_collection.json`](postman_collection.json) is included for testing the API in Postman.
 
-### 4. Orders
-**GET** `/api/orders` (Admin Only)
-- **Header**: `x-auth-token: <TOKEN>`
-- **Response**: Array of all customer orders with populated user and product details.
+## Deployment (what the author uses)
 
-**GET** `/api/orders/:id` (Admin Only)
-- **Header**: `x-auth-token: <TOKEN>`
-- **Response**: Detailed order object including shipping info and item list.
+- The app runs under **pm2** on a Linux server behind **nginx**.
+- Secrets are supplied as `NODE_SHOP_*` environment variables (pm2 ecosystem file), not committed files.
+- `.github/workflows/deploy.yml` runs on every push to `main`: it pulls the code over SSH, installs dependencies,
+  **builds the React admin** (`react-app/dist`) and reloads pm2.
+- Run `node seed.js` on the server only if you really want to replace its data.
 
-> [!TIP]
-> Use the provided `postman_collection.json` file to test these endpoints!
+## Learning objectives
 
----
-
-## 🎓 Learning Objectives for Students
-1. **Middleware Pipeline**: Understand how `global.js` and `auth.js` intercept requests to inject data or protect routes.
-2. **Relational Data**: Observe how `populate()` is used in Mongoose to link Products to Categories and Orders to Users.
-3. **Session vs State**: Compare how sessions manage user state in the browser vs how JWT manages state for APIs.
-4. **File Handling**: Learn how `multer` processes multipart forms and saves files to the disk.
+1. **Middleware pipeline** — see how `global.js` and `auth.js` prepare data and protect routes.
+2. **Relational data** — `populate()` links products to categories and orders to users.
+3. **Sessions vs JWT** — compare cookie sessions (EJS) with token auth (API and React).
+4. **Two UIs, one backend** — server-rendered admin vs a React SPA consuming `/api`.
+5. **File uploads** — `multer` handles multipart forms for product images.
+6. **Configuration** — defaults in a file, secrets from environment variables.
+7. **Seeding & deployment** — repeatable sample data and an automated deploy workflow.
