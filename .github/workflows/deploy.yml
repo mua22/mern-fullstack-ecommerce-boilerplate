@@ -26,4 +26,4 @@ jobs:
             git reset --hard origin/main
             cd web-app
             npm install --production
-            pm2 reload node-shop || pm2 start index.js --name "node-shop"
+            pm2 reload node-shop || pm2 start server.js --name "node-shop"
