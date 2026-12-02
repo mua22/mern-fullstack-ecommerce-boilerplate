@@ -10,69 +10,52 @@
 </head>
 <body>
   <nav class="navbar">
-    <div class="container nav-container" style="display: flex; justify-content: space-between; align-items: center;">
+    <div class="container nav-container">
       <a href="/" class="logo">ShopDemo</a>
-      <ul class="nav-links" style="display: flex; align-items: center; gap: 1rem; list-style: none; margin: 0; padding: 0;">
+      <ul class="nav-links">
         <li><a href="/">Home</a></li>
         <li><a href="/shop">Shop</a></li>
-        <li style="position: relative;" class="dropdown">
-          <a href="#" style="cursor: pointer;">Categories &#x25BC;</a>
-          <ul class="dropdown-menu" style="display: none; position: absolute; background: white; border: 1px solid #ccc; list-style: none; padding: 0.5rem; margin-top: 0.5rem; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 1000; min-width: 150px;">
+        <%# Category links are built from the database, so they update automatically %>
+        <li class="dropdown">
+          <a href="#">Categories &#x25BE;</a>
+          <ul class="dropdown-menu">
             <% if (categories && categories.length > 0) { %>
               <% categories.forEach(cat => { %>
-                <li style="padding: 0.25rem 0;"><a href="/shop/category/<%= cat.slug %>" style="color: #333; display: block;"><%= cat.name %></a></li>
+                <li><a href="/shop/category/<%= cat.slug %>"><%= cat.name %></a></li>
               <% }) %>
             <% } else { %>
-              <li style="padding: 0.25rem 0; color: #777;">No categories</li>
+              <li class="dropdown-empty">No categories</li>
             <% } %>
           </ul>
         </li>
       </ul>
-      <ul class="nav-links right-links" style="display: flex; align-items: center; gap: 1rem; list-style: none; margin: 0; padding: 0;">
-        <li><a href="/cart">Cart (<%= typeof cartCount !== 'undefined' ? cartCount : 0 %>)</a></li>
+      <ul class="nav-links right-links">
+        <li><a href="/cart" class="cart-link">Cart <span class="cart-count"><%= typeof cartCount !== 'undefined' ? cartCount : 0 %></span></a></li>
         <% if (user) { %>
           <% if (user.role === 'admin') { %>
             <li><a href="/admin">Admin Panel</a></li>
+            <li><a href="/react-admin">React Admin</a></li>
           <% } %>
           <li><a href="/auth/logout">Logout (<%= user.name %>)</a></li>
         <% } else { %>
           <li><a href="/auth/login">Login</a></li>
-          <li><a href="/auth/register">Register</a></li>
+          <li><a href="/auth/register" class="btn btn-primary btn-sm">Register</a></li>
         <% } %>
       </ul>
     </div>
   </nav>
 
-  <script>
-    // Simple dropdown toggle script
-    document.querySelectorAll('.dropdown > a').forEach(el => {
-      el.addEventListener('click', function(e) {
-        e.preventDefault();
-        const menu = this.nextElementSibling;
-        menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
-      });
-    });
-    // Close dropdown if clicked outside
-    window.addEventListener('click', function(e) {
-      if (!e.target.matches('.dropdown > a')) {
-        document.querySelectorAll('.dropdown-menu').forEach(menu => {
-          menu.style.display = 'none';
-        });
-      }
-    });
-  </script>
-
-  <div class="container" style="margin-top: 1rem;">
+  <div class="container flash-wrap">
     <% if (success_msg && success_msg.length > 0) { %>
       <% success_msg.forEach(msg => { %>
-        <div style="background: #c6f6d5; color: #22543d; padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+        <div class="flash flash-success">
           <%= msg %>
         </div>
       <% }) %>
     <% } %>
     <% if (error_msg && error_msg.length > 0) { %>
       <% error_msg.forEach(msg => { %>
-        <div style="background: #fed7d7; color: #822727; padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+        <div class="flash flash-error">
           <%= msg %>
         </div>
       <% }) %>
@@ -84,8 +67,35 @@
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 MERN E-Commerce. All rights reserved.</p>
+    <div class="container footer-grid">
+      <div>
+        <a href="/" class="logo footer-logo">ShopDemo</a>
+        <p>A simple MERN e-commerce boilerplate for learning.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="/shop">All products</a></li>
+          <% if (categories) { categories.forEach(cat => { %>
+            <li><a href="/shop/category/<%= cat.slug %>"><%= cat.name %></a></li>
+          <% }) } %>
+        </ul>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <ul>
+          <li><a href="/cart">Cart</a></li>
+          <% if (user) { %>
+            <li><a href="/auth/logout">Logout</a></li>
+          <% } else { %>
+            <li><a href="/auth/login">Login</a></li>
+            <li><a href="/auth/register">Register</a></li>
+          <% } %>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 ShopDemo. All rights reserved.</p>
     </div>
   </footer>
 </body>

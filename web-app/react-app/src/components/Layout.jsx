@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { Box, Drawer, AppBar, Toolbar, List, Typography, Divider, ListItem, ListItemButton, ListItemIcon, ListItemText, Button } from '@mui/material';
-import { Dashboard, ShoppingBag, Category, ShoppingCart, Logout } from '@mui/icons-material';
+import { Dashboard, ShoppingBag, Category, ShoppingCart, Logout, VpnKey, Storefront } from '@mui/icons-material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 
@@ -16,6 +16,7 @@ export default function Layout({ children }) {
     { text: 'Products', icon: <ShoppingBag />, path: '/products' },
     { text: 'Categories', icon: <Category />, path: '/categories' },
     { text: 'Orders', icon: <ShoppingCart />, path: '/orders' },
+    { text: 'Change Password', icon: <VpnKey />, path: '/change-password' },
   ];
 
   return (
@@ -25,6 +26,10 @@ export default function Layout({ children }) {
           <Typography variant="h6" noWrap component="div" sx={{ flexGrow: 1 }}>
             Admin Panel (React)
           </Typography>
+          {/* A normal link (not React Router) because the shop is served by Express */}
+          <Button color="inherit" href="/" startIcon={<Storefront />} sx={{ mr: 1 }}>
+            Back to Shop
+          </Button>
           <Button color="inherit" onClick={logout} startIcon={<Logout />}>
             Logout
           </Button>

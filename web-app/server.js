@@ -55,6 +55,17 @@ app.set("layout", "layout"); // default layout is views/layout.ejs
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
+
+// React admin app (built with "npm run build" inside react-app/).
+// Served under /react-admin; it talks to this server through the /api routes.
+const reactBuild = path.join(__dirname, "react-app", "dist");
+app.use("/react-admin", express.static(reactBuild));
+app.get("/react-admin{/*splat}", (req, res) => {
+  // Let React Router handle client-side routes like /react-admin/products
+  res.sendFile(path.join(reactBuild, "index.html"), (err) => {
+    if (err) res.status(404).send("React admin not built yet. Run: cd react-app && npm run build");
+  });
+});
 app.use(cookieParser());
 
 // Session

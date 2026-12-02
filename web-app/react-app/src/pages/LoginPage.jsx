@@ -15,13 +15,13 @@ export default function LoginPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    const success = await login(email, password);
+    const result = await login(email, password);
     setLoading(false);
-    if (success) {
+    if (result.ok) {
       enqueueSnackbar('Login successful!', { variant: 'success' });
       navigate('/');
     } else {
-      enqueueSnackbar('Invalid credentials', { variant: 'error' });
+      enqueueSnackbar(result.message, { variant: 'error' });
     }
   };
 

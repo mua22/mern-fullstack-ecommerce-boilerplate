@@ -78,6 +78,8 @@ router.get('/new', async (req, res) => {
 router.post('/', upload.single('image'), async (req, res) => {
   try {
     const productData = { ...req.body };
+    // An unchecked checkbox is not sent by the browser at all
+    productData.featured = req.body.featured === 'on';
     if (req.file) {
       productData.image = `/uploads/products/${req.file.filename}`;
     }
@@ -117,7 +119,8 @@ router.post('/edit/:id', upload.single('image'), async (req, res) => {
     }
 
     const updateData = { ...req.body };
-    
+    updateData.featured = req.body.featured === 'on';
+
     if (req.file) {
       // Delete old image if it exists and is local
       if (product.image && product.image.startsWith('/uploads/')) {

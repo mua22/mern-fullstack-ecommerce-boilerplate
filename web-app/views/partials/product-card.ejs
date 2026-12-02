@@ -1,0 +1,18 @@
+<%# Reusable product card. Pass a "product" object when you include it. %>
+<div class="product-card">
+  <a href="/product/<%= product.slug %>" class="product-image-wrap">
+    <img src="<%= product.image %>" alt="<%= product.name %>" class="product-image" loading="lazy">
+    <% if (product.featured) { %><span class="product-badge">Featured</span><% } %>
+  </a>
+  <div class="product-info">
+    <span class="product-category"><%= product.category ? product.category.name : 'Uncategorized' %></span>
+    <a href="/product/<%= product.slug %>">
+      <h3 class="product-title"><%= product.name %></h3>
+    </a>
+    <p class="product-desc"><%= product.description %></p>
+    <div class="product-bottom">
+      <span class="product-price">$<%= product.price.toFixed(2) %></span>
+      <a href="/cart/add/<%= product._id %>" class="btn btn-secondary">Add to Cart</a>
+    </div>
+  </div>
+</div>

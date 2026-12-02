@@ -1,22 +1,105 @@
-<div class="hero">
-  <div class="hero-content">
-    <h1><%= title %></h1>
-    <p><%= description %></p>
-    <a href="/shop" class="btn btn-primary">Start Shopping</a>
+<%# ===== Admin tools (only for logged-in admins) ===== %>
+<% if (user && user.role === 'admin') { %>
+<section class="admin-banner">
+  <div class="container admin-banner-inner">
+    <div>
+      <strong>Admin tools</strong>
+      <span>Two admin panels share the same database:</span>
+    </div>
+    <div class="admin-banner-links">
+      <a href="/admin" class="btn btn-light btn-sm" title="Rendered on the server with EJS">Server-rendered Admin (EJS)</a>
+      <a href="/react-admin" class="btn btn-light btn-sm" title="A React app that calls the /api routes">React Admin (SPA + API)</a>
+    </div>
   </div>
-</div>
+</section>
+<% } %>
 
-<section class="features container">
-  <div class="feature">
-    <h3>High Quality</h3>
-    <p>We provide the best quality products.</p>
+<%# ===== Hero ===== %>
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="hero-eyebrow">New season &middot; Free shipping over $50</span>
+      <h1>Find something you'll <span class="hero-accent">love</span>.</h1>
+      <p><%= description %></p>
+      <div class="hero-actions">
+        <a href="/shop" class="btn btn-primary btn-lg">Shop Now</a>
+        <% if (categories && categories.length > 0) { %>
+          <a href="/shop/category/<%= categories[0].slug %>" class="btn btn-light btn-lg">Browse <%= categories[0].name %></a>
+        <% } %>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <% if (featuredProducts.length > 0) { %>
+        <img src="<%= featuredProducts[0].image %>" alt="<%= featuredProducts[0].name %>">
+        <a href="/product/<%= featuredProducts[0].slug %>" class="hero-tag">
+          <strong><%= featuredProducts[0].name %></strong>
+          <span>$<%= featuredProducts[0].price.toFixed(2) %></span>
+        </a>
+      <% } %>
+    </div>
   </div>
-  <div class="feature">
-    <h3>Fast Shipping</h3>
-    <p>Get your orders in record time.</p>
+</section>
+
+<%# ===== Shop by category (built from the same categories as the menu) ===== %>
+<% if (categories && categories.length > 0) { %>
+<section class="section container">
+  <div class="section-head">
+    <h2>Shop by Category</h2>
   </div>
-  <div class="feature">
-    <h3>24/7 Support</h3>
-    <p>We are always here to help you.</p>
+  <div class="category-grid">
+    <% categories.forEach(cat => { %>
+      <a href="/shop/category/<%= cat.slug %>" class="category-card">
+        <h3><%= cat.name %></h3>
+        <p><%= cat.description %></p>
+        <span class="category-link">Shop now &rarr;</span>
+      </a>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<%# ===== Featured products ===== %>
+<section class="section container">
+  <div class="section-head">
+    <h2>Featured Products</h2>
+    <a href="/shop" class="section-link">View all &rarr;</a>
+  </div>
+  <% if (featuredProducts.length > 0) { %>
+    <div class="product-grid">
+      <% featuredProducts.forEach(product => { %>
+        <%- include('partials/product-card', { product }) %>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <h3>No featured products yet</h3>
+      <p>Mark products as featured in the admin panel to show them here.</p>
+    </div>
+  <% } %>
+</section>
+
+<%# ===== Why shop with us ===== %>
+<section class="perks">
+  <div class="container perks-grid">
+    <div class="perk">
+      <span class="perk-icon">&#128666;</span>
+      <h4>Fast Shipping</h4>
+      <p>Free delivery on orders over $50.</p>
+    </div>
+    <div class="perk">
+      <span class="perk-icon">&#128274;</span>
+      <h4>Secure Checkout</h4>
+      <p>Your details are always protected.</p>
+    </div>
+    <div class="perk">
+      <span class="perk-icon">&#8617;</span>
+      <h4>Easy Returns</h4>
+      <p>Changed your mind? Return within 30 days.</p>
+    </div>
+    <div class="perk">
+      <span class="perk-icon">&#128172;</span>
+      <h4>Friendly Support</h4>
+      <p>We are here to help, every day.</p>
+    </div>
   </div>
 </section>

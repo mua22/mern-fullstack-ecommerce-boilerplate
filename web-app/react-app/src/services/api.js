@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+// A relative URL works everywhere: in production Express serves this app,
+// and in development the Vite proxy (vite.config.js) forwards /api to Express.
 const api = axios.create({
-  baseURL: 'http://localhost:3000/api',
+  baseURL: '/api',
   headers: {
     'Content-Type': 'application/json'
   }

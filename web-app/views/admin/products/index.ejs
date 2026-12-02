@@ -29,7 +29,12 @@
             <td>
               <img src="<%= product.image %>" alt="<%= product.name %>" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
             </td>
-            <td><strong><%= product.name %></strong></td>
+            <td>
+              <strong><%= product.name %></strong>
+              <% if (product.featured) { %>
+                <span class="badge" style="background: #fef3c7; color: #92400e; margin-left: 0.5rem;">★ Featured</span>
+              <% } %>
+            </td>
             <td>$<%= product.price.toFixed(2) %></td>
             <td>
               <span class="badge" style="background: #e2e8f0; color: #475569;">

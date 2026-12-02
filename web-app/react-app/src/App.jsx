@@ -7,6 +7,7 @@ import ProductList from './pages/ProductList';
 import CategoryList from './pages/CategoryList';
 import OrderList from './pages/OrderList';
 import LoginPage from './pages/LoginPage';
+import ChangePassword from './pages/ChangePassword';
 import { CircularProgress, Box } from '@mui/material';
 
 const ProtectedRoute = ({ children }) => {
@@ -21,13 +22,15 @@ const ProtectedRoute = ({ children }) => {
 function App() {
   return (
     <AuthProvider>
-      <Router>
+      {/* basename must match the "base" in vite.config.js and the route in server.js */}
+      <Router basename="/react-admin">
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/products" element={<ProtectedRoute><ProductList /></ProtectedRoute>} />
           <Route path="/categories" element={<ProtectedRoute><CategoryList /></ProtectedRoute>} />
           <Route path="/orders" element={<ProtectedRoute><OrderList /></ProtectedRoute>} />
+          <Route path="/change-password" element={<ProtectedRoute><ChangePassword /></ProtectedRoute>} />
         </Routes>
       </Router>
     </AuthProvider>

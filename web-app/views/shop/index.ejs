@@ -6,22 +6,7 @@
   <% if (products.length > 0) { %>
     <div class="product-grid">
       <% products.forEach(product => { %>
-        <div class="product-card">
-          <a href="/product/<%= product.slug %>">
-            <img src="<%= product.image %>" alt="<%= product.name %>" class="product-image">
-          </a>
-          <div class="product-info">
-            <span class="product-category"><%= product.category ? product.category.name : 'Uncategorized' %></span>
-            <a href="/product/<%= product.slug %>" style="text-decoration: none; color: inherit;">
-              <h3 class="product-title"><%= product.name %></h3>
-            </a>
-            <p class="product-desc"><%= product.description %></p>
-            <div class="product-bottom">
-              <span class="product-price">$<%= product.price.toFixed(2) %></span>
-              <a href="/cart/add/<%= product._id %>" class="btn btn-secondary">Add to Cart</a>
-            </div>
-          </div>
-        </div>
+        <%- include('../partials/product-card', { product }) %>
       <% }) %>
     </div>
     

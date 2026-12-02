@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { 
   Box, Typography, Paper, Table, TableBody, TableCell, TableContainer, 
   TableHead, TableRow, Button, IconButton, CircularProgress, Chip,
-  Dialog, DialogTitle, DialogContent, DialogActions, TextField, MenuItem, Input
+  Dialog, DialogTitle, DialogContent, DialogActions, TextField, MenuItem, FormControlLabel, Switch
 } from '@mui/material';
-import { Delete, Edit, Add, PhotoCamera } from '@mui/icons-material';
+import { Delete, Edit, Add, PhotoCamera, Star } from '@mui/icons-material';
 import api from '../services/api';
 import { useSnackbar } from 'notistack';
 
@@ -14,13 +14,10 @@ export default function ProductList() {
   const [loading, setLoading] = useState(true);
   const [saveLoading, setSaveLoading] = useState(false);
   const [open, setOpen] = useState(false);
+  const [editingId, setEditingId] = useState(null); // null = adding a new product
   const { enqueueSnackbar } = useSnackbar();
-  const [formData, setFormData] = useState({
-    name: '',
-    description: '',
-    price: '',
-    category: '',
-  });
+  const emptyForm = { name: '', description: '', price: '', category: '', featured: false };
+  const [formData, setFormData] = useState(emptyForm);
   const [imageFile, setImageFile] = useState(null);
 
   const fetchData = async () => {
@@ -42,6 +39,26 @@ export default function ProductList() {
     fetchData();
   }, []);
 
+  const openAdd = () => {
+    setEditingId(null);
+    setFormData(emptyForm);
+    setImageFile(null);
+    setOpen(true);
+  };
+
+  const openEdit = (product) => {
+    setEditingId(product._id);
+    setFormData({
+      name: product.name,
+      description: product.description || '',
+      price: product.price,
+      category: product.category?._id || '',
+      featured: !!product.featured,
+    });
+    setImageFile(null);
+    setOpen(true);
+  };
+
   const handleSave = async () => {
     setSaveLoading(true);
     try {
@@ -50,21 +67,24 @@ export default function ProductList() {
       data.append('description', formData.description);
       data.append('price', formData.price);
       data.append('category', formData.category);
+      data.append('featured', formData.featured);
       if (imageFile) {
         data.append('image', imageFile);
       }
+      const config = { headers: { 'Content-Type': 'multipart/form-data' } };
 
-      const res = await api.post('/products', data, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        }
-      });
-      
-      setProducts([...products, res.data]);
+      if (editingId) {
+        await api.put(`/products/${editingId}`, data, config);
+        enqueueSnackbar('Product updated successfully!', { variant: 'success' });
+      } else {
+        await api.post('/products', data, config);
+        enqueueSnackbar('Product added successfully!', { variant: 'success' });
+      }
+
+      // Reload the list so category names and image paths are populated
+      await fetchData();
       setOpen(false);
-      setFormData({ name: '', description: '', price: '', category: '' });
       setImageFile(null);
-      enqueueSnackbar('Product added successfully!', { variant: 'success' });
     } catch (err) {
       enqueueSnackbar('Error saving product', { variant: 'error' });
     } finally {
@@ -90,7 +110,7 @@ export default function ProductList() {
     <Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 3 }}>
         <Typography variant="h4" sx={{ fontWeight: 700 }}>Products</Typography>
-        <Button variant="contained" startIcon={<Add />} onClick={() => setOpen(true)}>Add Product</Button>
+        <Button variant="contained" startIcon={<Add />} onClick={openAdd}>Add Product</Button>
       </Box>
       <TableContainer component={Paper} elevation={0} sx={{ border: '1px solid #e0e0e0', borderRadius: 2 }}>
         <Table>
@@ -100,6 +120,7 @@ export default function ProductList() {
               <TableCell sx={{ fontWeight: 600 }}>Name</TableCell>
               <TableCell sx={{ fontWeight: 600 }}>Category</TableCell>
               <TableCell sx={{ fontWeight: 600 }}>Price</TableCell>
+              <TableCell sx={{ fontWeight: 600 }}>Featured</TableCell>
               <TableCell sx={{ fontWeight: 600 }}>Actions</TableCell>
             </TableRow>
           </TableHead>
@@ -107,7 +128,7 @@ export default function ProductList() {
             {products.map((product) => (
               <TableRow key={product._id} hover>
                 <TableCell>
-                  <img src={`http://localhost:3000${product.image}`} alt={product.name} style={{ width: 40, height: 40, objectFit: 'cover', borderRadius: 4 }} />
+                  <img src={product.image} alt={product.name} style={{ width: 40, height: 40, objectFit: 'cover', borderRadius: 4 }} />
                 </TableCell>
                 <TableCell sx={{ fontWeight: 500 }}>{product.name}</TableCell>
                 <TableCell>
@@ -115,7 +136,10 @@ export default function ProductList() {
                 </TableCell>
                 <TableCell>${product.price.toFixed(2)}</TableCell>
                 <TableCell>
-                  <IconButton size="small" color="primary" disabled={saveLoading}><Edit /></IconButton>
+                  {product.featured && <Chip icon={<Star />} label="Featured" size="small" color="warning" />}
+                </TableCell>
+                <TableCell>
+                  <IconButton size="small" color="primary" onClick={() => openEdit(product)} disabled={saveLoading}><Edit /></IconButton>
                   <IconButton size="small" color="error" onClick={() => handleDelete(product._id)} disabled={saveLoading}><Delete /></IconButton>
                 </TableCell>
               </TableRow>
@@ -125,7 +149,7 @@ export default function ProductList() {
       </TableContainer>
 
       <Dialog open={open} onClose={() => setOpen(false)} maxWidth="sm" fullWidth>
-        <DialogTitle>Add New Product</DialogTitle>
+        <DialogTitle>{editingId ? 'Edit Product' : 'Add New Product'}</DialogTitle>
         <DialogContent>
           <TextField
             autoFocus margin="dense" label="Product Name" fullWidth variant="outlined"
@@ -155,6 +179,17 @@ export default function ProductList() {
               ))}
             </TextField>
           </Box>
+          <FormControlLabel
+            sx={{ mt: 1 }}
+            control={
+              <Switch
+                checked={formData.featured}
+                onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
+                disabled={saveLoading}
+              />
+            }
+            label="Featured product (show on homepage)"
+          />
           <Box sx={{ mt: 2, display: 'flex', alignItems: 'center', gap: 2 }}>
             <Button variant="outlined" component="label" startIcon={<PhotoCamera />} disabled={saveLoading}>
               Upload Image

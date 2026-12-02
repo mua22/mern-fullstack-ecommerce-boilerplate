@@ -24,6 +24,11 @@ const ProductSchema = new mongoose.Schema({
     type: String,
     default: 'https://via.placeholder.com/300x200?text=No+Image'
   },
+  // Featured products are shown on the homepage
+  featured: {
+    type: Boolean,
+    default: false
+  },
   category: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Category',
