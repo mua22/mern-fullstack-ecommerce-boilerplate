@@ -1,0 +1,4 @@
+
+# local/production config with real credentials - never commit
+web-app/config/production.json
+web-app/config/local*.json
