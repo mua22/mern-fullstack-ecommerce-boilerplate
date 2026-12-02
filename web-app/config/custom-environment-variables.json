@@ -1,0 +1,9 @@
+{
+  "port": {
+    "__name": "PORT",
+    "__format": "json"
+  },
+  "mongoURI": "MONGO_URI",
+  "jwtSecret": "JWT_SECRET",
+  "sessionSecret": "SESSION_SECRET"
+}

@@ -60,7 +60,7 @@ app.use(cookieParser());
 // Session
 app.use(
   session({
-    secret: "secret",
+    secret: config.has("sessionSecret") ? config.get("sessionSecret") : "secret",
     resave: true,
     saveUninitialized: true,
   }),
