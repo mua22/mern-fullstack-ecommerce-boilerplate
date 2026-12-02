@@ -1,9 +1,9 @@
 {
   "port": {
-    "__name": "PORT",
+    "__name": "NODE_SHOP_PORT",
     "__format": "json"
   },
-  "mongoURI": "MONGO_URI",
-  "jwtSecret": "JWT_SECRET",
-  "sessionSecret": "SESSION_SECRET"
+  "mongoURI": "NODE_SHOP_MONGO_URI",
+  "jwtSecret": "NODE_SHOP_JWT_SECRET",
+  "sessionSecret": "NODE_SHOP_SESSION_SECRET"
 }
