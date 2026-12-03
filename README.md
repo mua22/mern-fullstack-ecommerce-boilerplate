@@ -121,7 +121,6 @@ Then open <http://localhost:5000/react-admin>. (For live-reload while editing Re
 - REST API with JWT authentication, used by the React admin and the mobile app (`/api/shop/*` for customers)
 - **Android app** with splash screen, onboarding, shop and admin sections — download it from the shop's home page
 - Configuration through the `config` package, overridable with `NODE_SHOP_*` environment variables
-- GitHub Actions workflow that deploys to a server over SSH
 
 ## Learning path
 

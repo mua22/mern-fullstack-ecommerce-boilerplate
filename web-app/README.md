@@ -170,8 +170,8 @@ A [`postman_collection.json`](postman_collection.json) is included for testing t
 
 - The app runs under **pm2** on a Linux server behind **nginx**.
 - Secrets are supplied as `NODE_SHOP_*` environment variables (pm2 ecosystem file), not committed files.
-- `.github/workflows/deploy.yml` runs on every push to `main`: it pulls the code over SSH, installs dependencies,
-  **builds the React admin** (`react-app/dist`) and reloads pm2.
+- Deployment is manual: on the server `git pull`, run `npm install --production` in `web-app`, `npm ci && npm run build`
+  in `web-app/react-app` (this builds the React admin into `react-app/dist`), then reload pm2.
 - Run `node seed.js` on the server only if you really want to replace its data.
 
 ## Learning objectives
