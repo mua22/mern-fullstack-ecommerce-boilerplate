@@ -33,6 +33,11 @@ password**. Admins see links to both panels on the home page after logging in.
 ### REST API
 JWT authentication, product / category / order endpoints, change-password — see [REST API](#rest-api) below.
 
+### Mobile app
+The Android app in [`../mobile-app`](../mobile-app/README.md) uses the admin endpoints below for its admin area and the
+customer endpoints under `/api/shop` for the shop. The built APK is served from `public/downloads/mern-shop.apk`
+and linked from the home page once the APK is published.
+
 ## Setup
 
 **Requirements:** Node.js 20.19+ (22 LTS recommended) and MongoDB.
@@ -88,16 +93,16 @@ web-app/
 ├── config/
 │   ├── default.json                      # defaults (safe to commit)
 │   └── custom-environment-variables.json # which env vars override which keys
-├── middlewares/        # auth (session + JWT), global locals (flash, user, categories, cart)
+├── middlewares/        # auth (session), apiAuth (JWT, admin) and userAuth (JWT, any user), global locals
 ├── models/             # Mongoose models: User, Category, Product (featured flag), Order
-├── public/             # static files: css, images/seed, uploads
+├── public/             # static files: css, images/seed, uploads, downloads (Android APK)
 ├── react-app/          # React admin source; build output goes to react-app/dist
 ├── routes/
 │   ├── index.js        # home page (loads featured products)
 │   ├── auth/           # login / register
 │   ├── shop/           # shop, cart, checkout
 │   ├── admin/          # EJS admin: dashboard, products, categories, orders, change password
-│   └── api/            # JWT REST API
+│   └── api/            # JWT REST API (admin routes) + shop.js (customer routes for the mobile app)
 ├── views/
 │   ├── layout.ejs      # storefront layout (navbar with dynamic category menu)
 │   ├── admin-layout.ejs
@@ -142,6 +147,22 @@ TOKEN=$(curl -s -X POST localhost:5000/api/auth -H "Content-Type: application/js
 curl "localhost:5000/api/products?featured=true"
 curl localhost:5000/api/orders -H "x-auth-token: $TOKEN"
 ```
+
+### Customer API for the mobile app (`/api/shop`)
+
+Customer routes send the same `x-auth-token` header; they accept **any logged-in user** (`middlewares/userAuth.js`), while the
+admin routes above use `apiAuth`, which also requires `role === 'admin'`.
+
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| POST | `/api/shop/register` | – | Create a customer account, returns `{ token, user }` |
+| POST | `/api/shop/login` | – | Log in, returns `{ token, user }` |
+| GET | `/api/shop/me` | user | Current user (also validates a saved token) |
+| GET | `/api/shop/home` | – | `{ categories, featured }` for the home screen |
+| GET | `/api/shop/products` | – | `?category=<slug>&search=<text>&page=<n>` → `{ products, page, totalPages, total }` |
+| GET | `/api/shop/products/:id` | – | One product |
+| POST | `/api/shop/orders` | user | Body: `items: [{ productId, quantity }]`, `shippingInfo: { address, city, zip }`. Prices are read from the database |
+| GET | `/api/shop/orders` | user | The logged-in user's own orders |
 
 A [`postman_collection.json`](postman_collection.json) is included for testing the API in Postman.
 

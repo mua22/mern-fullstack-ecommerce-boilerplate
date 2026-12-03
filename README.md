@@ -6,6 +6,7 @@ pieces of a real web application fit together:
 - **MongoDB + Mongoose** for data (users, categories, products, orders)
 - **Express** serving a **server-rendered storefront** (EJS) and a **REST API** (JWT)
 - **A React admin app** (Vite + Material UI) that talks to the Express API and is **served by Express itself**
+- **An Android app** (React Native + Expo, plain JavaScript) with a shop section for customers and an admin section, using the same API
 - Two kinds of authentication side by side: **sessions** (storefront) and **JWT** (API / React)
 
 > Live demo: <https://shop.usmanlive.com> &nbsp;·&nbsp; Course book: <https://cuinotes.com>
@@ -20,6 +21,7 @@ pieces of a real web application fit together:
 | Server-rendered admin panel | Express + EJS | <http://localhost:5000/admin> |
 | React admin panel (SPA) | React + Vite + MUI | <http://localhost:5000/react-admin> |
 | REST API | Express + JWT | <http://localhost:5000/api> |
+| Android app (shop + admin) | React Native + Expo | see [mobile-app](mobile-app/README.md) · [download the APK](mobile-app/mern-shop.apk) |
 
 ### Screenshots
 
@@ -33,6 +35,14 @@ pieces of a real web application fit together:
 
 More screenshots are in [`docs/screenshots`](docs/screenshots).
 
+### Mobile app (Android)
+
+![Mobile app: splash and onboarding](docs/screenshots/mobile-01-intro.png)
+
+![Mobile app: shop](docs/screenshots/mobile-02-shop.png)
+
+![Mobile app: admin area](docs/screenshots/mobile-04-admin.png)
+
 ## Repository structure
 
 ```text
@@ -42,12 +52,13 @@ More screenshots are in [`docs/screenshots`](docs/screenshots).
 │   ├── routes/ models/ views/ middlewares/ config/ public/
 │   ├── seed.js           # Fills the database with sample categories and products
 │   └── server.js         # Entry point
-├── mobile-app/           # Empty placeholder for a future mobile client
+├── mobile-app/           # React Native (Expo) Android app: shop + admin, built APK: mern-shop.apk
 └── docs/screenshots/     # Images used in the README files
 ```
 
 👉 Full details, API reference and architecture notes: **[web-app/README.md](web-app/README.md)**
 👉 How the React admin plugs into Express: **[web-app/react-app/README.md](web-app/react-app/README.md)**
+👉 The Android app, how to run and build it: **[mobile-app/README.md](mobile-app/README.md)**
 
 ## Quick start
 
@@ -107,7 +118,8 @@ Then open <http://localhost:5000/react-admin>. (For live-reload while editing Re
 - Modern home page with hero, **dynamic category tiles** and **featured products**
 - Product catalogue with categories, pagination, cookie-based cart and checkout
 - Admin: products (with image upload and a **Featured** checkbox), categories, orders, **change password**
-- REST API with JWT authentication, used by the React admin
+- REST API with JWT authentication, used by the React admin and the mobile app (`/api/shop/*` for customers)
+- **Android app** with splash screen, onboarding, shop and admin sections — download it from the shop's home page
 - Configuration through the `config` package, overridable with `NODE_SHOP_*` environment variables
 - GitHub Actions workflow that deploys to a server over SSH
 
@@ -116,7 +128,8 @@ Then open <http://localhost:5000/react-admin>. (For live-reload while editing Re
 1. Run the app, then read `web-app/server.js` to see how requests flow through middleware to routes.
 2. Open a model (`models/Product.js`) and follow it through a route, a view and the API.
 3. Compare the EJS admin (`views/admin`) with the React admin (`react-app/src`) — same data, two architectures.
-4. Add something: a new field on `Product`, a new page, a new API route.
+4. Open the mobile app (`mobile-app/src`) and see how the same API serves a third client.
+5. Add something: a new field on `Product`, a new page, a new API route.
 
 ## License
 

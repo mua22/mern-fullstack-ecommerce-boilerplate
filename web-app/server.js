@@ -27,6 +27,7 @@ const apiAuthRoutes = require("./routes/api/auth");
 const apiProductRoutes = require("./routes/api/products");
 const apiCategoryRoutes = require("./routes/api/categories");
 const apiOrderRoutes = require("./routes/api/orders");
+const apiShopRoutes = require("./routes/api/shop");
 
 const cors = require("cors");
 
@@ -105,6 +106,7 @@ app.use("/api/auth", apiAuthRoutes);
 app.use("/api/products", apiProductRoutes);
 app.use("/api/categories", apiCategoryRoutes);
 app.use("/api/orders", apiOrderRoutes);
+app.use("/api/shop", apiShopRoutes); // customer API used by the mobile app
 
 // 404 Handler
 app.use((req, res) => {
