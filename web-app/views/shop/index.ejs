@@ -11,21 +11,47 @@
     </div>
     
     <% if (totalPages > 1) { %>
-      <div class="pagination" style="margin-top: 2rem; display: flex; justify-content: center; gap: 0.5rem;">
-        <% let baseUrl = typeof categorySlug !== 'undefined' ? '/shop/category/' + categorySlug : '/shop'; %>
-        
-        <% if (currentPage > 1) { %>
-          <a href="<%= baseUrl %>?page=<%= currentPage - 1 %>" class="btn btn-secondary" style="padding: 0.5rem 1rem;">&laquo; Prev</a>
-        <% } %>
-        
-        <% for (let i = 1; i <= totalPages; i++) { %>
-          <a href="<%= baseUrl %>?page=<%= i %>" class="btn <%= i === currentPage ? 'btn-primary' : 'btn-secondary' %>" style="padding: 0.5rem 1rem;"><%= i %></a>
-        <% } %>
-
-        <% if (currentPage < totalPages) { %>
-          <a href="<%= baseUrl %>?page=<%= currentPage + 1 %>" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Next &raquo;</a>
-        <% } %>
-      </div>
+      <%
+        const baseUrl = typeof categorySlug !== 'undefined' ? '/shop/category/' + categorySlug : '/shop';
+        const first = (currentPage - 1) * pageSize + 1;
+        const last = Math.min(currentPage * pageSize, totalProducts);
+        // Show the first and last page, the current page and 2 pages around it; "..." for gaps
+        const pages = [];
+        for (let i = 1; i <= totalPages; i++) {
+          if (i === 1 || i === totalPages || Math.abs(i - currentPage) <= 2) pages.push(i);
+          else if (pages[pages.length - 1] !== '...') pages.push('...');
+        }
+      %>
+      <nav class="pagination" aria-label="Product pages">
+        <p class="pagination-info">Showing <strong><%= first %>&ndash;<%= last %></strong> of <strong><%= totalProducts %></strong> products</p>
+        <ul class="pagination-list">
+          <li>
+            <% if (currentPage > 1) { %>
+              <a href="<%= baseUrl %>?page=<%= currentPage - 1 %>" class="page-link page-prev" aria-label="Previous page"><i class="fa-solid fa-chevron-left"></i> <span>Prev</span></a>
+            <% } else { %>
+              <span class="page-link page-prev disabled"><i class="fa-solid fa-chevron-left"></i> <span>Prev</span></span>
+            <% } %>
+          </li>
+          <% pages.forEach(p => { %>
+            <li>
+              <% if (p === '...') { %>
+                <span class="page-gap">&hellip;</span>
+              <% } else if (p === currentPage) { %>
+                <span class="page-link active" aria-current="page"><%= p %></span>
+              <% } else { %>
+                <a href="<%= baseUrl %>?page=<%= p %>" class="page-link"><%= p %></a>
+              <% } %>
+            </li>
+          <% }) %>
+          <li>
+            <% if (currentPage < totalPages) { %>
+              <a href="<%= baseUrl %>?page=<%= currentPage + 1 %>" class="page-link page-next" aria-label="Next page"><span>Next</span> <i class="fa-solid fa-chevron-right"></i></a>
+            <% } else { %>
+              <span class="page-link page-next disabled"><span>Next</span> <i class="fa-solid fa-chevron-right"></i></span>
+            <% } %>
+          </li>
+        </ul>
+      </nav>
     <% } %>
     
   <% } else { %>
