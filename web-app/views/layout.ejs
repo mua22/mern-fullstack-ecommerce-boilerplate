@@ -5,19 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= typeof title !== 'undefined' ? title : 'MERN E-Commerce' %></title>
   <link rel="stylesheet" href="/css/style.css">
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <nav class="navbar">
     <div class="container nav-container">
-      <a href="/" class="logo">ShopDemo</a>
+      <a href="/" class="logo"><i class="fa-solid fa-bag-shopping"></i> ShopDemo</a>
       <ul class="nav-links">
-        <li><a href="/">Home</a></li>
-        <li><a href="/shop">Shop</a></li>
+        <li><a href="/"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="/shop"><i class="fa-solid fa-store"></i> Shop</a></li>
         <%# Category links are built from the database, so they update automatically %>
         <li class="dropdown">
-          <a href="#">Categories &#x25BE;</a>
+          <a href="#"><i class="fa-solid fa-tags"></i> Categories <i class="fa-solid fa-chevron-down fa-xs"></i></a>
           <ul class="dropdown-menu">
             <% if (categories && categories.length > 0) { %>
               <% categories.forEach(cat => { %>
@@ -30,16 +32,13 @@
         </li>
       </ul>
       <ul class="nav-links right-links">
-        <li><a href="/cart" class="cart-link">Cart <span class="cart-count"><%= typeof cartCount !== 'undefined' ? cartCount : 0 %></span></a></li>
+        <li><a href="/cart" class="cart-link"><i class="fa-solid fa-cart-shopping"></i> Cart <span class="cart-count"><%= typeof cartCount !== 'undefined' ? cartCount : 0 %></span></a></li>
         <% if (user) { %>
-          <% if (user.role === 'admin') { %>
-            <li><a href="/admin">Admin Panel</a></li>
-            <li><a href="/react-admin">React Admin</a></li>
-          <% } %>
-          <li><a href="/auth/logout">Logout (<%= user.name %>)</a></li>
+          <%# Admin links live in the "Admin tools" bar on the home page, not in this menu %>
+          <li><a href="/auth/logout"><i class="fa-solid fa-right-from-bracket"></i> Logout (<%= user.name %>)</a></li>
         <% } else { %>
-          <li><a href="/auth/login">Login</a></li>
-          <li><a href="/auth/register" class="btn btn-primary btn-sm">Register</a></li>
+          <li><a href="/auth/login"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+          <li><a href="/auth/register" class="btn btn-primary btn-sm"><i class="fa-solid fa-user-plus"></i> Register</a></li>
         <% } %>
       </ul>
     </div>
@@ -69,11 +68,11 @@
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <a href="/" class="logo footer-logo">ShopDemo</a>
+        <a href="/" class="logo footer-logo"><i class="fa-solid fa-bag-shopping"></i> ShopDemo</a>
         <p>A simple MERN e-commerce boilerplate for learning.</p>
       </div>
       <div>
-        <h4>Shop</h4>
+        <h4><i class="fa-solid fa-store"></i> Shop</h4>
         <ul>
           <li><a href="/shop">All products</a></li>
           <% if (categories) { categories.forEach(cat => { %>
@@ -82,7 +81,7 @@
         </ul>
       </div>
       <div>
-        <h4>Account</h4>
+        <h4><i class="fa-solid fa-user"></i> Account</h4>
         <ul>
           <li><a href="/cart">Cart</a></li>
           <% if (user) { %>
@@ -93,9 +92,17 @@
           <% } %>
         </ul>
       </div>
+      <div>
+        <h4><i class="fa-solid fa-graduation-cap"></i> Learn</h4>
+        <ul>
+          <li><a href="https://cuinotes.com" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i> cuinotes.com</a></li>
+          <li><a href="https://cuinotes.com/demo-mern-stack-app/" target="_blank" rel="noopener"><i class="fa-solid fa-code"></i> How this app is built</a></li>
+          <li><a href="https://github.com/mua22/mern-fullstack-ecommerce-boilerplate" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source code</a></li>
+        </ul>
+      </div>
     </div>
     <div class="container footer-bottom">
-      <p>&copy; 2026 ShopDemo. All rights reserved.</p>
+      <p>&copy; 2026 ShopDemo. All rights reserved. A teaching project from <a href="https://cuinotes.com" target="_blank" rel="noopener">cuinotes.com</a>.</p>
     </div>
   </footer>
 </body>

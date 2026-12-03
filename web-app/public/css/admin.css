@@ -272,3 +272,7 @@ body {
   color: white;
   border-color: var(--primary);
 }
+
+/* Font Awesome icons inside buttons (buttons are inline-flex, so gap spaces icon and text) */
+.btn { gap: 0.5rem; }
+.badge > i { margin-right: 0.3rem; }

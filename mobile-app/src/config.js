@@ -7,4 +7,4 @@
 //   Real phone (Wi-Fi): EXPO_PUBLIC_API_URL=http://192.168.1.20:5000 npx expo start
 //
 // (10.0.2.2 is the emulator's name for "the computer the emulator runs on".)
-export const API_URL = (process.env.EXPO_PUBLIC_API_URL || 'https://shop.usmanlive.com').replace(/\/$/, '');
+export const API_URL = (process.env.EXPO_PUBLIC_API_URL || 'https://shop.cuinotes.com').replace(/\/$/, '');

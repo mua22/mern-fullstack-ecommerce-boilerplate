@@ -36,7 +36,7 @@ JWT authentication, product / category / order endpoints, change-password — se
 ### Mobile app
 The Android app in [`../mobile-app`](../mobile-app/README.md) uses the admin endpoints below for its admin area and the
 customer endpoints under `/api/shop` for the shop. The built APK is served from `public/downloads/mern-shop.apk`
-and linked from the home page once the APK is published.
+and linked from the home page (**Download the Android app**).
 
 ## Setup
 

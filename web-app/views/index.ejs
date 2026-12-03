@@ -3,12 +3,12 @@
 <section class="admin-banner">
   <div class="container admin-banner-inner">
     <div>
-      <strong>Admin tools</strong>
+      <strong><i class="fa-solid fa-screwdriver-wrench"></i> Admin tools</strong>
       <span>Two admin panels share the same database:</span>
     </div>
     <div class="admin-banner-links">
-      <a href="/admin" class="btn btn-light btn-sm" title="Rendered on the server with EJS">Server-rendered Admin (EJS)</a>
-      <a href="/react-admin" class="btn btn-light btn-sm" title="A React app that calls the /api routes">React Admin (SPA + API)</a>
+      <a href="/admin" class="btn btn-light btn-sm" title="Rendered on the server with EJS"><i class="fa-solid fa-gauge-high"></i> Server-rendered Admin (EJS)</a>
+      <a href="/react-admin" class="btn btn-light btn-sm" title="A React app that calls the /api routes"><i class="fa-brands fa-react"></i> React Admin (SPA + API)</a>
     </div>
   </div>
 </section>
@@ -22,9 +22,9 @@
       <h1>Find something you'll <span class="hero-accent">love</span>.</h1>
       <p><%= description %></p>
       <div class="hero-actions">
-        <a href="/shop" class="btn btn-primary btn-lg">Shop Now</a>
+        <a href="/shop" class="btn btn-primary btn-lg"><i class="fa-solid fa-bag-shopping"></i> Shop Now</a>
         <% if (categories && categories.length > 0) { %>
-          <a href="/shop/category/<%= categories[0].slug %>" class="btn btn-light btn-lg">Browse <%= categories[0].name %></a>
+          <a href="/shop/category/<%= categories[0].slug %>" class="btn btn-light btn-lg">Browse <%= categories[0].name %> <i class="fa-solid fa-arrow-right"></i></a>
         <% } %>
       </div>
     </div>
@@ -51,7 +51,7 @@
       <a href="/shop/category/<%= cat.slug %>" class="category-card">
         <h3><%= cat.name %></h3>
         <p><%= cat.description %></p>
-        <span class="category-link">Shop now &rarr;</span>
+        <span class="category-link">Shop now <i class="fa-solid fa-arrow-right"></i></span>
       </a>
     <% }) %>
   </div>
@@ -62,7 +62,7 @@
 <section class="section container">
   <div class="section-head">
     <h2>Featured Products</h2>
-    <a href="/shop" class="section-link">View all &rarr;</a>
+    <a href="/shop" class="section-link">View all <i class="fa-solid fa-arrow-right"></i></a>
   </div>
   <% if (featuredProducts.length > 0) { %>
     <div class="product-grid">
@@ -78,26 +78,53 @@
   <% } %>
 </section>
 
+<%# ===== Mobile app download (the APK lives in public/downloads) ===== %>
+<section class="section container">
+  <div class="app-banner">
+    <img src="/images/mern-shop-app-icon.png" alt="MERN Shop app icon" class="app-banner-icon">
+    <div class="app-banner-text">
+      <h2>Shop on your phone</h2>
+      <p>Get the MERN Shop Android app: browse the shop, place orders, and (for admins) manage products &mdash; built with React Native and the same API as this website.</p>
+      <small>Android 7 or newer &middot; version 1.0.0. If Android asks, allow installing apps from this source.</small>
+    </div>
+    <a href="/downloads/mern-shop.apk" download class="btn btn-accent btn-lg"><i class="fa-brands fa-android"></i> Download the Android app</a>
+  </div>
+</section>
+
+<%# ===== Learn how it is built (links to the course book) ===== %>
+<section class="section container">
+  <div class="learn-banner">
+    <div class="learn-banner-text">
+      <h2><i class="fa-solid fa-graduation-cap"></i> This shop is a teaching project</h2>
+      <p>Everything you see here &mdash; the website, the admin panels and the Android app &mdash; is explained step by step in the course book.</p>
+    </div>
+    <div class="learn-banner-links">
+      <a href="https://cuinotes.com" target="_blank" rel="noopener" class="btn btn-light"><i class="fa-solid fa-book-open"></i> Visit cuinotes.com</a>
+      <a href="https://cuinotes.com/demo-mern-stack-app/" target="_blank" rel="noopener" class="btn btn-primary"><i class="fa-solid fa-code"></i> How this app is built</a>
+    </div>
+  </div>
+</section>
+
 <%# ===== Why shop with us ===== %>
 <section class="perks">
   <div class="container perks-grid">
     <div class="perk">
-      <span class="perk-icon">&#128666;</span>
+      <span class="perk-icon"><i class="fa-solid fa-truck-fast"></i></span>
       <h4>Fast Shipping</h4>
       <p>Free delivery on orders over $50.</p>
     </div>
     <div class="perk">
-      <span class="perk-icon">&#128274;</span>
+      <span class="perk-icon"><i class="fa-solid fa-lock"></i></span>
       <h4>Secure Checkout</h4>
       <p>Your details are always protected.</p>
     </div>
     <div class="perk">
-      <span class="perk-icon">&#8617;</span>
+      <span class="perk-icon"><i class="fa-solid fa-rotate-left"></i></span>
       <h4>Easy Returns</h4>
       <p>Changed your mind? Return within 30 days.</p>
     </div>
     <div class="perk">
-      <span class="perk-icon">&#128172;</span>
+      <span class="perk-icon"><i class="fa-solid fa-headset"></i></span>
       <h4>Friendly Support</h4>
       <p>We are here to help, every day.</p>
     </div>

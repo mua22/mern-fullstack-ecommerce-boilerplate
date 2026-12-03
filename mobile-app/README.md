@@ -7,7 +7,7 @@ A React Native app that talks to the same Express server as the website and the 
 | **Shop** (Home, Shop, Cart, Account) | Customers | New customer routes: `/api/shop/*` |
 | **Admin area** (Dashboard, Products, Categories, Orders, Settings) | Shop administrators | The *same* routes as the React admin: `/api/auth`, `/api/products`, `/api/categories`, `/api/orders` |
 
-The release build points at **<https://shop.usmanlive.com>**. The finished Android app can be downloaded from the website's home page, or from [`mern-shop.apk`](mern-shop.apk) in this folder.
+The release build points at **<https://shop.cuinotes.com>**. The finished Android app can be downloaded from the website's home page, or from [`mern-shop.apk`](mern-shop.apk) in this folder.
 
 ![Splash screen and the first onboarding screens](../docs/screenshots/mobile-01-intro.png)
 

@@ -9,7 +9,7 @@ pieces of a real web application fit together:
 - **An Android app** (React Native + Expo, plain JavaScript) with a shop section for customers and an admin section, using the same API
 - Two kinds of authentication side by side: **sessions** (storefront) and **JWT** (API / React)
 
-> Live demo: <https://shop.usmanlive.com> &nbsp;·&nbsp; Course book: <https://cuinotes.com>
+> Live demo: <https://shop.cuinotes.com> &nbsp;·&nbsp; Course book: <https://cuinotes.com>
 
 ![Storefront home page](docs/screenshots/01-home.png)
 
@@ -21,7 +21,7 @@ pieces of a real web application fit together:
 | Server-rendered admin panel | Express + EJS | <http://localhost:5000/admin> |
 | React admin panel (SPA) | React + Vite + MUI | <http://localhost:5000/react-admin> |
 | REST API | Express + JWT | <http://localhost:5000/api> |
-| Android app (shop + admin) | React Native + Expo | see [mobile-app](mobile-app/README.md) · [download the APK](mobile-app/mern-shop.apk) |
+| Android app (shop + admin) | React Native + Expo | see [mobile-app](mobile-app/README.md) · [download the APK](https://shop.cuinotes.com/downloads/mern-shop.apk) |
 
 ### Screenshots
 
